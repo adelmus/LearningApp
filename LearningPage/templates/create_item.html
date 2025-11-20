@@ -7,58 +7,48 @@
         {% comment %} Artukuł {% endcomment %}
         <div class="card px-2">
             <p class="lead text-center mb-5">Add An Article</p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
             <form method="post" class="gap-1" novalidate>
                 {% csrf_token %}
                 <div class="input-group mb-3">
-                    <label for="category" class="input-group-text">Categories</label>
-                    <select id="category" class="form-select text-center" name="category" required>
-                        <option selected disabled value="">---Choose category---</option>
-                        <option  {%if category == "Math"%} selected{% endif%} value="Math">Math</option>
-                        <option  {%if category == "Physics"%} selected{% endif%} value="Physics">Physics</option>
-                        <option  {%if category == "Chemistry"%} selected{% endif%}value="Chemistry">Chemistry</option>
-                        <option  {%if category == "Biology"%} selected {% endif%}value="Biology">Biology</option>
-                        <option  {%if category == "History"%} selected {% endif%}value="History">History</option>
-                        <option  {%if category == "English"%} selected {% endif%}value="English">English</option>
-                    </select>
-                    <div class="invalid-feedback">
-                        Please select a category.
-                    </div>
+                    <label for="{{ form.category.id_for_label }}" class="input-group-text">Categories</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.category.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <input class="form-control" type="text" id="title" placeholder="Title" name="title" value="{{title}}" required minlength="3" maxlength="200">
-                    <label for="title">Title</label>
-                    <div class="invalid-feedback">
-                        Title is required (3-200 characters).
-                    </div>
+                    {{ form.title }}
+                    <label for="{{ form.title.id_for_label }}">Title</label>
+                    {% if form.title.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.title.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.content.id_for_label }}" class="form-label">Main Content</label>
+                    {{ form.content }}
+                    {% if form.content.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.content.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="form-text">Use this field for the main article content. You can also add additional sections below.</div>
                 </div>
                 {% load app_filters %}
-                {% for index in header_count %}
-                    <div class="mb-3">
-                        <h2>
-                            Section {{forloop.counter}} 
-                            {% if current_count > 1 %}<button type="submit" class="btn btn-danger" name="delete_section_{{index}}">Remove section</button>{% endif %}
-                        </h2>
-                        
-                        <div class="form-floating mb-3">
-                            <textarea class="form-control form-textarea" type="text" id="header_{{index}}" placeholder="Header" name="header_{{index}}" required minlength="3" maxlength="200">{{ header_list|get:index}}</textarea>
-                            <label for="header_{{index}}">Header</label>
-                            <div class="invalid-feedback">
-                                Header is required (3-200 characters).
-                            </div>
-                        </div>
-                        
-                        <div class="form-floating mb-3">
-                            <textarea class="form-control form-textarea" rows="4" type="text" id="content_{{index}}" name="content_{{index}}" placeholder="Content" required minlength="10">{{ content_list|get:index}}</textarea>
-                            <label for="content_{{index}}">
-                                {% if index == 0 %} Lead {% else %} Content {% endif %}
-                            </label>
-                            <div class="invalid-feedback">
-                                Content is required (minimum 10 characters).
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                <button type="submit" name="add_new_section" class="btn btn-primary">New Section</button>
+                               
                 <div class="container d-flex justify-content-end mt-3 mb-3">
                     <button type="submit" name="saveAll" class="btn btn-success">Save article</button>
                 </div>
@@ -71,42 +61,54 @@
         {% block add_course %}
         <div class="card px-2">
             <p class="lead text-center mb-5">Add A Task</p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
 
             <form method="post" novalidate>
                 {% csrf_token %}
                 <div class="input-group mb-3">
-                    <label for="category" class="input-group-text">Categories</label>
-                    <select id="category" class="form-select text-center" name="category" required>
-                        <option selected disabled value="">---Choose category---</option>
-                        <option  {%if category == "Math"%} selected{% endif%} value="Math">Math</option>
-                        <option  {%if category == "Physics"%} selected{% endif%} value="Physics">Physics</option>
-                        <option  {%if category == "Chemistry"%} selected{% endif%}value="Chemistry">Chemistry</option>
-                        <option  {%if category == "Biology"%} selected {% endif%}value="Biology">Biology</option>
-                        <option  {%if category == "History"%} selected {% endif%}value="History">History</option>
-                        <option  {%if category == "English"%} selected {% endif%}value="English">English</option>
-                    </select>
-                    <div class="invalid-feedback">
-                        Please select a category.
-                    </div>
+                    <label for="{{ form.category.id_for_label }}" class="input-group-text">Categories</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.category.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <input class="form-control" type="text" id="title" placeholder="Title" name="title" required minlength="3" maxlength="200">
-                    <label for="title">Title</label>
-                    <div class="invalid-feedback">
-                        Title is required (3-200 characters).
-                    </div>
+                    {{ form.title }}
+                    <label for="{{ form.title.id_for_label }}">Title</label>
+                    {% if form.title.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.title.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <textarea class="form-control form-textarea" type="text" id="question" placeholder="Question" name="question" required minlength="10"></textarea>
-                    <label for="question">Question</label>
-                    <div class="invalid-feedback">
-                        Question is required (minimum 10 characters).
-                    </div>
+                    {{ form.question }}
+                    <label for="{{ form.question.id_for_label }}">Question</label>
+                    {% if form.question.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.question.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <textarea class="form-control form-textarea" type="text" id="answers" name="answers" placeholder="Possible answers"></textarea>
-                    <label for="answers">Possible answers</label>
+                    {{ form.answers }}
+                    <label for="{{ form.answers.id_for_label }}">Possible answers</label>
                     <p class="fs-6 mx-2 font-monospace text-body-secondary">Possible answers separated by a semicolon e.g. 100;95;43 or leave empty</p>
+                    {% if form.answers.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.answers.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="container d-flex justify-content-end mt-3 mb-3">
                     <button type="submit" name="saveAll" class="btn btn-success">Save task</button>
@@ -119,44 +121,53 @@
         {% block add_quiz %}
         <div class="card px-2">
             <p class="lead text-center mb-5">Add A Quiz</p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
 
             <form method="post" novalidate>
                 {% csrf_token %}
                 <div class="input-group mb-3">
-                    <label for="category" class="input-group-text">Categories</label>
-                    <select id="category" class="form-select text-center" name="category" required>
-                        <option selected disabled value="">---Choose category---</option>
-                        <option  {%if category == "Math"%} selected{% endif%} value="Math">Math</option>
-                        <option  {%if category == "Physics"%} selected{% endif%} value="Physics">Physics</option>
-                        <option  {%if category == "Chemistry"%} selected{% endif%}value="Chemistry">Chemistry</option>
-                        <option  {%if category == "Biology"%} selected {% endif%}value="Biology">Biology</option>
-                        <option  {%if category == "History"%} selected {% endif%}value="History">History</option>
-                        <option  {%if category == "English"%} selected {% endif%}value="English">English</option>
-                    </select>
-                    <div class="invalid-feedback">
-                        Please select a category.
-                    </div>
+                    <label for="{{ form.category.id_for_label }}" class="input-group-text">Categories</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.category.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <input class="form-control" type="text" id="title" placeholder="Title" name="title" required minlength="3" maxlength="200">
-                    <label for="title">Title</label>
-                    <div class="invalid-feedback">
-                        Title is required (3-200 characters).
-                    </div>
+                    {{ form.title }}
+                    <label for="{{ form.title.id_for_label }}">Title</label>
+                    {% if form.title.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.title.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <textarea class="form-control form-textarea" type="text" id="description" placeholder="Description" name="description" required minlength="10"></textarea>
-                    <label for="description">Quiz description</label>
-                    <div class="invalid-feedback">
-                        Description is required (minimum 10 characters).
-                    </div>
+                    {{ form.description }}
+                    <label for="{{ form.description.id_for_label }}">Quiz description</label>
+                    {% if form.description.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.description.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="form-floating mb-3">
-                    <input class="form-control" type="url" id="link" name="link" placeholder="https://example.com" required>
-                    <label for="link">Link to quiz</label>
-                    <div class="invalid-feedback">
-                        Please enter a valid URL.
-                    </div>
+                    {{ form.link }}
+                    <label for="{{ form.link.id_for_label }}">Link to quiz</label>
+                    {% if form.link.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.link.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="container d-flex justify-content-end mt-3 mb-3">
                     <button type="submit" name="saveAll" class="btn btn-success">Save quiz</button>
@@ -192,6 +203,10 @@
             forms.forEach(function(form) {
                 form.classList.add('needs-validation');
             });
-        });
+        });        
     </script>
+    
+    {% if type == "article" %}
+        {{ form.media }}
+    {% endif %}
     {% endblock %}
