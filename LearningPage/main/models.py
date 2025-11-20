@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from tinymce.models import HTMLField
+
 
 class UzytkownikManager(BaseUserManager):
     def create_user(self, email, password = None):
@@ -56,6 +58,8 @@ class Article(models.Model):
     
     ArticleId = models.BigAutoField(primary_key=True)
     title = models.CharField(null=False, max_length=255)
+    # content = models.TextField(null=True)
+    content = HTMLField(null=True)
     wholeContent = models.JSONField(
         default=article_content_structure
     )
